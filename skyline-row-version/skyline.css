@@ -1,0 +1,58 @@
+.skyline {
+  --ink: #14233a;
+  --paper: #ffffff;
+  --quiet: #4d5b70;
+  --line: #d5dce5;
+  --font: 'Schibsted Grotesk', system-ui, sans-serif;
+  position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; overflow: clip;
+  font: 400 16px/1.5 var(--font); color: var(--ink);
+}
+.skyline *, .skyline *::before { box-sizing: border-box; }
+.skyline[data-dark] { --ink: #f3f6fc; }
+.skyline canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.skyline canvas.over { cursor: pointer; }
+.skyline canvas.drag { cursor: grabbing; }
+
+.skyline header { position: absolute; left: clamp(20px, 5vw, 72px); top: clamp(24px, 7vh, 72px); max-width: 21rem; pointer-events: none; transition: opacity .3s; }
+.skyline h2 { margin: 0 0 12px; font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+.skyline header p { margin: 0; font-size: 1.0625rem; }
+.skyline[data-open] header { opacity: 0; transition: none; }
+
+.skyline nav button { position: absolute; left: 0; top: 0; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; line-height: 1.3; text-align: center; width: max-content; max-width: 124px; cursor: pointer; }
+.skyline nav b { display: block; font-weight: 650; }
+.skyline nav span { font-size: .875rem; }
+.skyline nav button:hover, .skyline nav button.over { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.skyline[data-open] nav button { visibility: hidden; }
+.skyline :focus-visible { outline: 3px solid #2f6fe0; outline-offset: 2px; }
+.skyline[data-dark] nav :focus-visible { outline-color: #a9c8ff; }
+
+.skyline aside { position: absolute; right: 20px; top: 20px; bottom: 20px; width: 380px; padding: 24px; overflow-y: auto; overscroll-behavior: contain; border-radius: 16px; background: var(--paper); color: #14233a; }
+.skyline aside:focus { outline: none; }
+.skyline aside h3 { margin: 0; padding-right: 52px; font-size: 1.75rem; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.skyline aside p { margin: 8px 0 0; }
+.skyline aside .meta { color: var(--quiet); }
+.skyline .close { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #eaeff5; color: #14233a; cursor: pointer; }
+.skyline .close:hover { background: #dbe3ed; }
+.skyline .photos { display: grid; gap: 16px; margin-top: 20px; }
+.skyline figure { margin: 0; }
+.skyline figure img { display: block; width: 100%; border-radius: 8px; background: #eaeff5; }
+.skyline figcaption { margin-top: 6px; font-size: .9375rem; color: var(--quiet); }
+.skyline .add { display: grid; place-content: center; width: 100%; aspect-ratio: 4 / 5; padding: 24px; border: 2px dashed #a9b6c7; border-radius: 8px; text-align: center; cursor: pointer; }
+.skyline .add:hover { background: #f3f6fa; }
+.skyline .add:focus-within { outline: 3px solid #2f6fe0; outline-offset: 2px; }
+.skyline .add input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.skyline .add small { font-size: .875rem; color: var(--quiet); }
+.skyline .other { margin-top: 20px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.skyline .other:hover { background: #f3f6fa; }
+
+@media (min-width: 1000px) { .skyline .hint { display: none; } }
+@media (max-width: 760px) {
+  .skyline header { right: 20px; }
+  .skyline aside { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 50%; border-radius: 16px 16px 0 0; padding: 20px; }
+  .skyline .add { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) { .skyline header { transition: none; } }
+@media (max-width: 999px) {
+  .skyline nav button { max-width: 104px; padding: 6px 2px; font-size: .875rem; }
+  .skyline nav span { font-size: .8125rem; }
+}

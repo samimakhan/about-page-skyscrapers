@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Places I've been</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="skyline.css">
+<style>body { margin: 0; }</style>
+</head>
+<body>
+<!-- Copy this section, the stylesheet and script tags, and the files they name into your site. -->
+<section class="skyline" id="skyline" aria-label="Places I've been">
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <h2>Places I've been</h2>
+    <p>Built to the same scale. Pick a place to see my photos from there. <span class="hint">Swipe to see them all.</span></p>
+  </header>
+  <nav aria-label="Places"></nav>
+  <aside hidden tabindex="-1"></aside>
+</section>
+<script src="places.js"></script>
+<script src="towers.js"></script>
+<script src="skyline.js"></script>
+</body>
+</html>
